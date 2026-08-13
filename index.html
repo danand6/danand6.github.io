@@ -18,7 +18,10 @@
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="#top" class="logo">dhruv<span class="cursor-blink">_</span>anand</a>
+    <a href="#top" class="logo">
+      <img src="assets/img/headshot.jpg" alt="" class="logo-avatar">
+      dhruv<span class="cursor-blink">_</span>anand
+    </a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about"><span class="prompt">01.</span>about</a></li>
@@ -40,18 +43,29 @@
         <span class="terminal-title">guest@dhruv-anand: ~</span>
       </div>
       <div class="terminal-body">
-        <p><span class="prompt-sym">$</span> whoami</p>
-        <h1 class="typewriter" id="typewriter"></h1>
+        <div class="whoami-row">
+          <img src="assets/img/headshot.jpg" alt="Photo of Dhruv Anand" class="avatar">
+          <div class="whoami-text">
+            <p><span class="prompt-sym">$</span> whoami</p>
+            <h1 class="typewriter" id="typewriter"></h1>
+          </div>
+        </div>
         <p class="hero-role"><span class="prompt-sym">$</span> cat role.txt</p>
         <p class="hero-sub">Full Stack Software Engineer <span class="dim">//</span> Forward Deployed Engineer</p>
         <p class="hero-loc"><span class="prompt-sym">$</span> echo $LOCATION <span class="dim">→</span> Palo Alto, CA</p>
-        <p class="hero-cta-line"><span class="prompt-sym">$</span> <span id="hero-cursor-line">./explore.sh<span class="cursor-blink">_</span></span></p>
+
+        <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
+
+        <div class="terminal-input-row">
+          <span class="prompt-sym">$</span>
+          <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input" placeholder="type 'help' and hit enter…">
+        </div>
       </div>
     </div>
 
     <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      <a href="#projects" class="btn btn-primary">See What I've Built</a>
+      <a href="#contact" class="btn btn-outline">Say Hi 👋</a>
     </div>
 
     <div class="hero-links">
@@ -72,10 +86,10 @@
   <h2 class="section-heading"><span class="tag">01.</span> about<span class="dim">.md</span></h2>
   <div class="section-content about-grid">
     <div class="about-text">
-      <p>I'm an MS Computer Science graduate from Arizona State University and a full stack software engineer who likes sitting close to the problem — working directly with users, stakeholders, and domain experts to turn messy operational problems into software that actually ships.</p>
-      <p>Over the last few years that's meant building an <strong>AI reflection coach</strong> used by hundreds of interns, deploying a <strong>conversational assistant</strong> into a live customer environment, standing up a <strong>data platform</strong> for a pre-seed startup from a blank page, and co-building <strong>accounting software</strong> alongside the accountants who'd actually use it.</p>
-      <p>I'm comfortable across the stack — Python/FastAPI and PostgreSQL on the backend, React/Next.js on the front, AWS for infra — with a growing focus on production LLM systems: structured generation, retrieval, caching, and making AI features reliable under real usage.</p>
-      <p>Currently open to <strong>Software Engineer</strong> and <strong>Forward Deployed Engineer</strong> roles.</p>
+      <p>I was born in New Delhi, my family's from Hyderabad, and I grew up in Doha from 2006 to 2020 — then Tempe, Arizona, and now Palo Alto. So "where are you from" is always a fun one for me to answer. Somewhere in there I became a computer science person and, more importantly, a lifelong <strong>Tottenham Hotspur</strong> supporter. Yes, I chose that willingly.</p>
+      <p>These days I'm a full stack engineer who likes sitting close to the problem — talking directly to the people who'll actually use what I build, then shipping it. I've built an <strong>AI reflection coach</strong> used by hundreds of interns, deployed a <strong>conversational assistant</strong> into a live customer environment, stood up a <strong>data platform</strong> for a pre-seed startup from a blank page, and co-built <strong>accounting software</strong> with the accountants who'd actually use it.</p>
+      <p>And apparently that appetite doesn't turn off after hours — I've also built myself an <strong>agentic AI trip planner</strong> to plan football away-days, and an unreasonably overengineered <strong>Fantasy Premier League assistant</strong>. Some people relax on weekends. I write LangGraph pipelines for my hobbies.</p>
+      <p>Outside of code, you'll find me at the gym or slowly, stubbornly working on my golf swing. Currently shipping AI features at W4M.AI, and open to <strong>Software Engineer</strong> and <strong>Forward Deployed Engineer</strong> roles.</p>
     </div>
     <div class="about-meta">
       <div class="meta-card">
@@ -95,6 +109,13 @@
         <h3>Currently</h3>
         <p class="meta-title">Full Stack Engineer</p>
         <p class="meta-sub">W4M.AI · Palo Alto, CA</p>
+      </div>
+      <div class="meta-card env-card">
+        <h3>fun_facts.env</h3>
+        <pre class="env-block"><code><span class="env-key">CLUB</span><span class="env-eq">=</span><span class="env-val">Tottenham Hotspur 🤍</span>  <span class="env-comment"># yes, it hurts every season</span>
+<span class="env-key">ROUTE</span><span class="env-eq">=</span><span class="env-val">New Delhi → Doha → Tempe → Palo Alto</span>
+<span class="env-key">HOBBIES</span><span class="env-eq">=</span><span class="env-val">gym, golf (a work in progress)</span>
+<span class="env-key">STATUS</span><span class="env-eq">=</span><span class="env-val">open to SWE / FDE roles</span></code></pre>
       </div>
     </div>
   </div>
@@ -371,6 +392,7 @@
 
 <footer class="footer">
   <p>Built by Dhruv Anand · <span class="dim">&lt;/&gt;</span> with plain HTML, CSS &amp; JS · <span id="year"></span></p>
+  <p class="footer-hint dim">psst — there's a terminal up top that actually listens. Try typing <code>help</code>.</p>
 </footer>
 
 <script src="js/script.js"></script>
